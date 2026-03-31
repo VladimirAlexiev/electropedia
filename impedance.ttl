@@ -1,0 +1,68 @@
+@base             <https://data.electropedia.org/> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix lexinfo:  <http://www.lexinfo.net/ontology/3.0/lexinfo#> .
+@prefix loc-lang: <http://id.loc.gov/vocabulary/iso639-1/> .
+@prefix qudt:     <http://qudt.org/schema/qudt/> .
+@prefix qk:       <http://qudt.org/vocab/quantitykind/>.
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl:   <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xkos:     <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+<131-12-43> a skos:Concept;
+  skos:notation "131-12-43";
+  qudt:latexSymbol "Z";
+  skos:prefLabel "impedance"@en, "impédance"@fr;
+  skos:altLabel "complex impedance"@en, "impédance complexe"@fr;
+  skosxl:prefLabel <131-12-43/pref/en>, <131-12-43/pref/fr>;
+  skosxl:altLabel  <131-12-43/alt/en>, <131-12-43/alt/fr>; 
+  skos:definition
+    "for a passive linear two-terminal element or two-terminal circuit with terminals A and B under sinusoidal conditions, quotient of the phasor $U_{AB}$ representing the voltage (131-11-56) ..."@en,
+    "pour un bipôle linéaire passif, élémentaire ou non, de bornes A et B, en régime sinusoïdal, quotient du phaseur $U_{AB} représentant la tension électrique (131-11-56) ..."@fr;
+  skos:related <131-11-56>;
+  skos:broader <131-12>;
+  rdfs:seeAlso <https://www.electropedia.org/iev/iev.nsf/display?openform&ievref=131-12-43>;
+  rdfs:seeAlso <https://www.dke.de/de/services/iev-woerterbuch/iev-schablonen-detailseite?id=41367&type=dke%7Ciev>;
+  rdfs:seeAlso <http://en.wikipedia.org/wiki/Electrical_impedance>;
+  skos:exactMatch <https://www.wikidata.org/wiki/Q179043>;
+    # from https://www.wikidata.org/wiki/Property:P8855 that has 2500 values
+  skos:exactMatch qk:Impedance;
+  dct:issued "2013-08"^^xsd:gYearMonth;
+  skos:inScheme <>.
+
+# SKOS-XL labels so we can express gender of FR, DE labels.
+# Not needed for other languages but added for symmetry
+<131-12-43/pref/en> a skosxl:Label; dct:language loc-lang:en; skosxl:literalForm "impedance"@en.
+<131-12-43/pref/fr> a skosxl:Label; dct:language loc-lang:fr; skosxl:literalForm "impédance"@fr;
+  lexinfo:gender lexinfo:feminine.
+<131-12-43/alt/en>  a skosxl:Label; dct:language loc-lang:en; skosxl:literalForm "complex impedance"@en.
+<131-12-43/alt/fr>  a skosxl:Label; dct:language loc-lang:fr; skosxl:literalForm "impédance complexe"@fr;
+  lexinfo:gender lexinfo:feminine.
+
+<131-12> a skos:Concept;
+  skos:notation "131-12";
+  skos:prefLabel
+    "Circuit elements and their characteristics"@en,
+    "Éléments de circuit et leurs caractéristiques"@fr;
+  xkos:level <section>; # TODO describe
+  skos:inScheme <>.
+
+<131> a skos:Concept;
+  skos:notation "131";
+  xkos:level <area>; # TODO describe
+  skos:prefLabel "Circuit theory";
+  rdfs:seeAlso <https://www.electropedia.org/iev/iev.nsf/index?openform&part=131>;
+  skos:topConceptOf <>.
+
+<> a skos:ConceptScheme;
+  skos:prefLabel "Electropedia: The World's Online Electrotechnical Vocabulary";
+  skos:definition """
+Electropedia is produced by the IEC, the world’s leading organization that prepares and publishes International Standards for all electrical, electronic and related technologies – collectively known as “electrotechnology”. Electropedia (also known as the "IEV Online") contains all the terms and definitions in the International Electrotechnical Vocabulary or IEV which is published also as a set of publications in the IEC 60050 series that can be ordered separately from the IEC webstore.""";
+  skos:scopeNote """
+Electropedia is the world's most comprehensive online terminology database on “electrotechnology”, containing more than 22 000 terminological entries in English and French organized by subject area, with equivalent terms in various other languages: Arabic, Chinese, Croatian, Czech, Danish, Dutch, Dutch (Belgian), Finnish, German, Italian, Japanese, Korean, Mongolian, Norwegian (Bokmål and Nynorsk), Polish, Portuguese, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Turkish and Ukrainian (coverage varies by subject area).
+The world’s experts in electrotechnical terminology work to produce Electropedia under the responsibility of IEC Technical Committee 1 (Terminology), one of the 204 IEC Technical Committees and Subcommittees.""";
+  rdfs:seeAlso <https://www.electropedia.org/iev/iev.nsf/welcome?openform>;
+  dct:language loc-lang:ar,loc-lang:zh,loc-lang:hr;
+    # TODO complete from https://id.loc.gov/search/?q=memberOf:http://id.loc.gov/vocabulary/iso639-1/collection_iso639-1
+  dct:rights "Copyright © IEC 2026. All Rights Reserved".
